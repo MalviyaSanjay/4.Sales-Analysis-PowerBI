@@ -107,12 +107,74 @@ ORDER BY Total_Sales DESC;
 
 -- Monthly Sales Trend -- 
 SELECT
-	DATE_FORMAT(STR_TO_DATE(`Order_Date`, '%m%d%Y'), '%Y-%m') AS Order_Month,
-    ROUND(SUM(Sales), 2) AS Total_Sales,
-    ROUND(SUM(Profit), 2) AS Total_Profit
+    DATE_FORMAT(Order_Date, '%Y-%m') AS Order_Month,
+    ROUND(SUM(Sales), 2) AS Monthly_Sales,
+    ROUND(SUM(Profit), 2) AS Monthly_Profit
 FROM Orders
 GROUP BY Order_Month
 ORDER BY Order_Month;
+
+
+-- Top 10 Customers by Sales --
+SELECT
+	Customer_Name,
+    ROUND(SUM(Sales), 2) AS Total_Sales,
+    ROUND(SUM(Profit), 2) AS Total_Profit
+FROM orders
+GROUP BY Customer_Name
+ORDER BY Total_Sales DESC
+LIMIT 10;
+
+
+-- Profit Margin by Category --
+SELECT
+	Category,
+    ROUND(SUM(Sales), 2) AS Total_Sales,
+    ROUND(SUM(Profit), 2) AS Total_Profit,
+    ROUND(
+		(SUM(Profit) / SUM(Sales)) * 100,
+		 2 ) AS Profit_Margin_Percentage
+FROM Orders
+GROUP BY Category
+ORDER BY Profit_Margin_Percentage DESC;
+
+
+-- Sales & Profit by Sub-Category --
+SELECT
+	Sub_Category,
+    ROUND(SUM(Sales), 2) AS Total_Sales,
+    ROUND(SUM(Profit), 2) AS Total_Profit
+FROM orders
+GROUP BY Sub_Category
+ORDER BY Total_Sales DESC;
+
+
+-- Return Rate Analysis -- 
+SELECT
+	COUNT(DISTINCT O.Order_ID) AS Total_Orders,
+    COUNT(DISTINCT R.Order_ID) AS Returned_Orders,
+    ROUND(
+		COUNT(DISTINCT R.Order_ID) * 100.0 / COUNT(DISTINCT O.Order_ID), 2)
+        AS Return_Rate_Percentage
+FROM orders O
+LEFT JOIN returns R
+	ON O.Order_ID = R.Order_ID;
+
+
+-- Return Rate by Region -- 
+SELECT
+	Region,
+    COUNT(DISTINCT O.Order_ID) As Total_Orders,
+    COUNT(DISTINCT R.Order_ID) AS Returned_Orders,
+    ROUND(
+		COUNT(DISTINCT R.Order_ID) * 100.0 / COUNT(DISTINCT O.Order_ID), 2)
+        AS Return_Rate_Percentage
+FROM orders O
+LEFT JOIN returns R
+	ON O.Order_ID = R.Order_ID
+GROUP BY O.Region
+ORDER BY Return_Rate_Percentage DESC;
+
 
 
 
