@@ -1,14 +1,14 @@
-# 📊 Superstore Sales Analysis – Power BI Dashboard
+# 📊 Superstore Sales Analysis – Power BI & SQL
 
-An interactive Power BI dashboard for analyzing Superstore sales, profitability, customer behavior, product performance, and regional operations.
+An end-to-end Sales Analysis project using **Microsoft Power BI and MySQL** to analyze business performance, customer behavior, product sales, profitability, and regional operations through interactive dashboards and SQL queries.
 
 ## 📌 Project Overview
 
-This project analyzes Superstore sales data using Microsoft Power BI to transform raw business data into meaningful insights.
+This project analyzes the Sample Superstore dataset to transform raw sales data into meaningful business insights.
 
-The dashboard helps understand sales trends, identify profitable and loss-making product categories, evaluate customer contributions, and monitor regional performance.
+The project combines SQL-based data analysis with an interactive Power BI dashboard to understand sales trends, identify profitable and loss-making products, evaluate customer contributions, and monitor regional performance.
 
-It contains **three interactive dashboard pages** designed to support data-driven business decisions.
+The Power BI report contains three interactive dashboard pages, supported by SQL queries for deeper business analysis.
 
 ## 🎯 Business Objectives
 
@@ -17,65 +17,134 @@ It contains **three interactive dashboard pages** designed to support data-drive
 - Understand customer segment contributions.
 - Track monthly and yearly sales trends.
 - Analyze regional and state-wise sales performance.
-- Evaluate returned orders and return rate.
+- Evaluate returned orders and return rates.
 - Monitor shipping duration and operational performance.
-- Identify top 10 customers and products by sales.
+- Identify top customers and best-selling products.
+- Analyze discount impact on profitability.
+- Understand repeat and one-time customer behavior.
 
 ## 📂 Dataset Information
 
 **Dataset:** Sample Superstore
 
-The dataset contains sales transaction information, including:
+The project uses three datasets:
+
+| Dataset | Description |
+|---|---|
+| Orders | Sales transactions, customers, products, and shipping details |
+| Returns | Returned order information |
+| People | Regional manager information |
+
+**Dataset Period:** 2014–2017
+
+**Orders Dataset:** 10,194 rows  
+**Returns Dataset:** 296 rows  
+**People Dataset:** 4 rows
+
+Key data attributes include:
 
 - Order Date and Ship Date
 - Order ID and Customer ID
 - Product Category and Sub-Category
-- Sales, Profit, and Quantity
+- Sales, Profit, Discount, and Quantity
 - Region, State, and City
 - Customer Segment and Ship Mode
-- Returns information
-- Regional Manager information
-
-**Dataset period:** 2014–2017
+- Returns and Regional Manager information
 
 ## 🛠️ Tools & Technologies
 
 - Microsoft Power BI
+- MySQL
+- MySQL Workbench
+- SQL
 - Power Query
 - DAX (Data Analysis Expressions)
-- Data Cleaning & Transformation
+- Microsoft Excel
+- Data Cleaning and Transformation
 - Data Modeling
 - Data Visualization
+- Git and GitHub
 
 ## 🔄 Project Workflow
 
-1. Data Import – Imported Orders, Returns, and People tables.
-2. Data Cleaning – Checked data types, duplicates, and missing values.
-3. Data Transformation – Created additional date and shipping duration columns.
-4. Data Modeling – Established relationships between the three tables.
-5. DAX Calculations – Created measures for business KPIs.
-6. Data Visualization – Built interactive charts, maps, tables, and KPI cards.
-7. Dashboard Design – Organized the report into three analytical pages.
+1. **Data Collection:** Imported the Sample Superstore datasets.
+2. **Data Import:** Loaded Orders, Returns, and People tables into MySQL.
+3. **Data Cleaning:** Validated records and corrected date formatting.
+4. **SQL Analysis:** Performed business analysis using aggregate functions, joins, subqueries, and date functions.
+5. **Power Query:** Cleaned and transformed data in Power BI.
+6. **Data Modeling:** Established relationships between the three tables.
+7. **DAX Calculations:** Created measures for important business KPIs.
+8. **Data Visualization:** Developed interactive charts, maps, tables, and KPI cards.
+9. **Dashboard Design:** Organized the report into three analytical pages.
 
-## 📈 Dashboard Preview
+## 🗄️ SQL Analysis
+
+Performed business analysis using MySQL to extract meaningful insights from Superstore sales data.
+
+### SQL Skills Demonstrated
+
+- Database and Table Management
+- CSV Data Import and Validation
+- Data Cleaning and Date Conversion
+- Aggregate Functions (SUM, AVG, COUNT)
+- GROUP BY, HAVING, and ORDER BY
+- INNER JOIN and LEFT JOIN
+- Subqueries
+- CASE Statements
+- Date Functions
+- DATEDIFF and DATE_FORMAT
+- STR_TO_DATE
+- DISTINCT and LIMIT
+
+### SQL Business Analysis
+
+The following business analyses were performed:
+
+1. Overall Sales, Profit, and Orders Analysis
+2. Category-wise Sales and Profit Analysis
+3. Region-wise Sales and Profit Analysis
+4. Customer Segment Analysis
+5. Monthly Sales and Profit Trends
+6. Year-wise Sales Performance
+7. Top 10 Customers by Sales
+8. Top 10 Best-Selling Products
+9. Category-wise Profit Margin
+10. Sub-Category Performance
+11. Overall Return Rate Analysis
+12. Region-wise Return Rate Analysis
+13. Average Shipping Time Analysis
+14. Discount Impact on Profit
+15. State-wise Sales Performance
+16. Customer-wise Profitability
+17. Regional Manager Performance using JOIN
+18. High-Value Orders Analysis
+19. Average Order Value (AOV)
+20. Repeat vs One-Time Customer Analysis
+21. Loss-Making Products Analysis
+
+**SQL Query File:** `SQL/Sales_Analysis_Queries.sql`
+
+## 📈 Power BI Dashboard Preview
+
+The Power BI report contains three interactive analytical pages.
 
 ### 1. Executive Overview
 
-Provides a high-level view of business performance through key metrics and sales trends.
+Provides a high-level view of business performance through key metrics, sales trends, and overall profitability.
 
 ![Executive Overview](PowerBI/Screenshots/Executive_Overview.png)
 
 ### 2. Product & Customer Analysis
 
-Highlights product performance, sub-category profitability, top customers, and top-selling products.
+Highlights product performance, category and sub-category profitability, top customers, and best-selling products.
 
-![Product & Customer Analysis](PowerBI/Screenshots/Product_Customer_Analysis.png)
+![Product and Customer Analysis](PowerBI/Screenshots/Product_Customer_Analysis.png)
 
 ### 3. Regional & Operations Analysis
 
 Displays geographical sales distribution, regional manager performance, state-wise results, and shipping efficiency.
 
-![Regional & Operations Analysis](PowerBI/Screenshots/Regional_Operations_Analysis.png)
+![Regional and Operations Analysis](PowerBI/Screenshots/Regional_Operations_Analysis.png)
 
 ## 📊 Key Performance Indicators (KPIs)
 
@@ -87,6 +156,7 @@ Displays geographical sales distribution, regional manager performance, state-wi
 | Profit Margin | Profit as a percentage of sales |
 | Return Rate | Returned orders as a percentage of total orders |
 | Average Shipping Days | Average duration between order and ship dates |
+| Average Order Value | Average sales value per order |
 
 ## 📉 Key Dashboard Visualizations
 
@@ -144,13 +214,13 @@ DIVIDE([Returned Orders], [Total Orders], 0)
 
 ## 🎛️ Dashboard Interactivity
 
-- Year-wise filtering
-- Region-wise filtering
-- Category-wise filtering
-- Customer segment filtering
-- Ship mode filtering
-- Interactive visual cross-filtering
-- Reset Filters functionality
+- Year-wise Filtering
+- Region-wise Filtering
+- Category-wise Filtering
+- Customer Segment Filtering
+- Ship Mode Filtering
+- Interactive Visual Cross-Filtering
+- Reset Filters Functionality
 
 ## 📁 Project Structure
 
@@ -158,8 +228,15 @@ DIVIDE([Returned Orders], [Total Orders], 0)
 4.Sales-Analysis-PowerBI/
 │
 ├── Dataset/
+│   ├── Orders.csv
+│   ├── Returns.csv
+│   ├── People.csv
+│   └── sample - superstore.xlsx
+│
 ├── Excel/
+│
 ├── SQL/
+│   └── Sales_Analysis_Queries.sql
 │
 ├── PowerBI/
 │   ├── Sales_Analysis_Dashboard.pbix
@@ -186,11 +263,15 @@ git clone https://github.com/MalviyaSanjay/4.Sales-Analysis-PowerBI.git
 2. Open the project folder.
 3. Navigate to the `PowerBI` folder.
 4. Open `Sales_Analysis_Dashboard.pbix` using Microsoft Power BI Desktop.
-5. Explore the dashboard pages and interact with the filters.
+5. Explore the three dashboard pages and interact with the filters.
+6. To explore SQL analysis, open `SQL/Sales_Analysis_Queries.sql` using MySQL Workbench.
 
 ## 💡 Skills Demonstrated
 
+- SQL Query Writing and Business Analysis
+- Data Import and Data Validation
 - Data Cleaning and Transformation
+- MySQL Database Management
 - Power Query
 - DAX Measures and Calculations
 - Data Modeling and Relationships
@@ -198,6 +279,7 @@ git clone https://github.com/MalviyaSanjay/4.Sales-Analysis-PowerBI.git
 - Business Intelligence
 - Interactive Dashboard Design
 - Data Analysis and Visualization
+- Business Problem Solving
 
 ## 👨‍💻 Author
 
